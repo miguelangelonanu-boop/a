@@ -2,6 +2,32 @@
 
 All notable changes to ZeroScript Free are documented here.
 
+## [1.4.9] - 2026-07-29
+
+### Added
+- **Two new AI providers: LMArena (lmarena.ai) and ChatGPT Free (chatgpt.com).**
+  - **LMArena** drives the public Chatbot Arena (lmarena.ai) AND arena.ai's
+    Agent Mode route (/agent) - a separate route on the same Arena platform
+    with a ProseMirror composer (no `<form>`, no `<textarea>`). LMArena has
+    no mode dropdown (Direct is the only mode on the public site), so the
+    existing Battle / Side-by-Side gate from arena.js doesn't apply. Image
+    uploads and vision are supported (the underlying model varies per
+    selection).
+  - **ChatGPT Free** drives https://chatgpt.com/ (and the legacy
+    https://chat.openai.com/* which still redirects). The provider is
+    model-agnostic - whatever model the user has selected (GPT-5.3 Instant
+    on the free tier, or any paid-tier model the user picks) is used. The
+    composer is a ProseMirror contenteditable (`#prompt-textarea`) that
+    requires `execCommand("insertText")` / `InputEvent("insertText")` to
+    update its INTERNAL state tree - the documented trap of setting
+    `textContent` + dispatching a plain "input" event (which renders the
+    text but leaves the state empty, so the send button stays disabled) is
+    explicitly handled. Image uploads, vision, and the "Continue
+    generating" resume button are all supported.
+  - Both providers follow the same ZSProvider interface as the other
+    seven, so the core (core/main.js) needed no changes. The popup now
+    lists "9 AIs" in the header and the supported-AI footer.
+
 ## [1.4.9] - 2026-07-24
 
 ### Added

@@ -2,7 +2,8 @@
 const KOFI_URL = "https://ko-fi.com/sebattfg";
 const SUPPORTED_HOSTS = [
   "chat.deepseek.com", "deepseek.com", "gemini.google.com", "www.kimi.com", "kimi.com",
-  "chat.z.ai", "chat.qwen.ai", "arena.ai", "www.meta.ai", "meta.ai",
+  "chat.z.ai", "chat.qwen.ai", "arena.ai", "lmarena.ai", "www.lmarena.ai",
+  "chatgpt.com", "chat.openai.com", "www.meta.ai", "meta.ai",
 ];
 const DEFAULT_AI_URL = "https://chat.deepseek.com/";
 
