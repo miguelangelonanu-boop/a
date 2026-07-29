@@ -108,6 +108,8 @@
     { name: "GLM", url: "https://chat.z.ai/" },
     { name: "Qwen", url: "https://chat.qwen.ai/" },
     { name: "Arena", url: "https://arena.ai/text/direct" },
+    { name: "LMArena", url: "https://lmarena.ai/" },
+    { name: "ChatGPT", url: "https://chatgpt.com/" },
     { name: "Meta AI", url: "https://www.meta.ai/" },
   ];
 

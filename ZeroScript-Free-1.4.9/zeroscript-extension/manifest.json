@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ZeroScript Free × Roblox Studio Agent",
   "version": "1.4.9",
-  "description": "Turn DeepSeek, Gemini, Kimi, GLM, Qwen, Arena or Meta AI into a Roblox Studio agent that drives Studio through a local bridge.",
+  "description": "Turn DeepSeek, Gemini, Kimi, GLM, Qwen, Arena, LMArena, ChatGPT or Meta AI into a Roblox Studio agent that drives Studio through a local bridge.",
   "permissions": ["storage"],
   "host_permissions": [
     "https://chat.deepseek.com/*",
@@ -13,6 +13,10 @@
     "https://chat.z.ai/*",
     "https://chat.qwen.ai/*",
     "https://arena.ai/*",
+    "https://lmarena.ai/*",
+    "https://www.lmarena.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
     "https://www.meta.ai/*",
     "https://meta.ai/*",
     "http://127.0.0.1/*",
@@ -62,7 +66,26 @@
     },
     {
       "matches": ["https://arena.ai/*"],
+      "exclude_matches": ["https://arena.ai/agent/*"],
       "js": ["core/config.js", "core/parser.js", "providers/arena.js", "core/main.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://arena.ai/agent/*"],
+      "js": ["core/config.js", "core/parser.js", "providers/lmarena.js", "core/main.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://lmarena.ai/*", "https://www.lmarena.ai/*"],
+      "js": ["core/config.js", "core/parser.js", "providers/lmarena.js", "core/main.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["core/config.js", "core/parser.js", "providers/chatgpt.js", "core/main.js"],
       "css": ["overlay.css"],
       "run_at": "document_idle"
     },
